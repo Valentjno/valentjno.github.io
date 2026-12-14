@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { profile } from "../data/profile";
 
 interface Props {
   lang: "en" | "it";
@@ -37,6 +38,15 @@ const canonical = new URL(lang === "en" ? "/en/" : "/it/", site).href;
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: profile.name,
+      jobTitle: "AI Safety Engineer & Researcher",
+      email: `mailto:${profile.email}`,
+      url: canonical,
+      sameAs: [profile.linkedin, profile.github, profile.researchr],
+    })} />
     <slot name="head" />
   </head>
   <body>

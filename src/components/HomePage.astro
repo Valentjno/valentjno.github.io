@@ -1,0 +1,48 @@
+---
+import type { Lang } from "../i18n/index";
+import Hero from "./Hero.astro";
+import PublicationList from "./PublicationList.astro";
+import ExperienceTimeline from "./ExperienceTimeline.astro";
+import CredentialsGrid from "./CredentialsGrid.astro";
+import ProfileSection from "./ProfileSection.astro";
+import ContactSection from "./ContactSection.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<main id="home">
+  <Hero lang={lang} />
+  <PublicationList lang={lang} />
+  <ExperienceTimeline lang={lang} />
+  <CredentialsGrid lang={lang} />
+  <ProfileSection lang={lang} />
+  <ContactSection lang={lang} />
+</main>
+<script is:inline>
+  // Progressive enhancement only: highlight the nav link for the section
+  // currently in view. All content and navigation work without this.
+  const navLinks = document.querySelectorAll(".navlinks a");
+  const sections = document.querySelectorAll("main section[id]");
+  if ("IntersectionObserver" in window && navLinks.length && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((a) =>
+              a.classList.toggle(
+                "active",
+                a.getAttribute("href") === "#" + entry.target.id,
+              ),
+            );
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+</script>
