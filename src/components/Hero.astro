@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ui, type Lang } from "../i18n/index";
 
 interface Props {
@@ -7,6 +9,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang];
+// Temporary portrait: owner's LinkedIn profile photo, supplied with
+// explicit owner approval on 2026-12-14 (converted to WebP, 4:5 crop).
+// Swap the file for a dedicated portrait whenever ready; if the file is
+// absent the monogram fallback renders instead of a broken image.
+const hasPortrait = existsSync(join(process.cwd(), "public/assets/portrait.webp"));
 ---
 
 <section class="hero" style="padding:0">
@@ -23,9 +30,25 @@ const t = ui[lang];
         <a class="btn btn-gold" href="#research">{t.ctaResearch} ↗</a>
       </div>
     </div>
-    <div class="portrait-card" aria-hidden="true">
+    <div class="portrait-card">
       <div class="portrait-frame">
-        <div class="portrait-inner"><div class="monogram">VM</div></div>
+        <div class="portrait-inner">
+          {
+            hasPortrait ? (
+              <img
+                class="portrait-img"
+                src="/assets/portrait.webp"
+                width="576"
+                height="720"
+                alt="Valentino Merlino"
+                loading="eager"
+                decoding="async"
+              />
+            ) : (
+              <div class="monogram" aria-hidden="true">VM</div>
+            )
+          }
+        </div>
       </div>
       <div class="portrait-note">
         {t.portraitLabel}<b>AI Safety · Security</b>

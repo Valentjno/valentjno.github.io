@@ -67,6 +67,7 @@ header { position: sticky; top: 0; z-index: 20; background: rgba(244, 241, 233, 
 .portrait-inner { height: 100%; background: linear-gradient(145deg, #304355, #17283b 55%, #0d1722); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .portrait-inner:before { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(180, 154, 108, 0.35); border-radius: 50%; box-shadow: 0 0 0 25px rgba(180, 154, 108, 0.05), 0 0 0 55px rgba(180, 154, 108, 0.035); }
 .monogram { font: 500 88px var(--serif); color: rgba(244, 241, 233, 0.9); letter-spacing: -0.08em; position: relative; }
+.portrait-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .portrait-note { position: absolute; bottom: -18px; left: -28px; background: var(--ivory); color: var(--ink); padding: 14px 17px; box-shadow: var(--shadow); font: 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .portrait-note b { display: block; font: 600 12px var(--sans); letter-spacing: 0; text-transform: none; margin-top: 5px; }
 
