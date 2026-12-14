@@ -1,0 +1,19 @@
+:root {
+  --navy: #101d2c;
+  --navy2: #192b3d;
+  --ivory: #f4f1e9;
+  --paper: #fbfaf7;
+  --slate: #64758a;
+  --gold: #b49a6c;
+  --gold-light: #c6b18c;
+  --gold-on-dark: #d8c49d;
+  --ink: #17283b;
+  --muted: #697786;
+  --line: #d9d7d0;
+  --white: #fff;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+  --max: 1160px;
+  --shadow: 0 22px 60px rgba(16, 29, 44, 0.12);
+}
