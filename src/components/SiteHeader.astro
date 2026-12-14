@@ -10,20 +10,27 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const homeHref = lang === "en" ? "/en/" : "/it/";
-const showCredentials = credentials.length > 0;
+const links = [
+  { href: "#research", label: t.navResearch },
+  { href: "#experience", label: t.navExperience },
+  ...(credentials.length > 0
+    ? [{ href: "#credentials", label: t.navCredentials }]
+    : []),
+  { href: "#about", label: t.navAbout },
+  { href: "#contact", label: t.navContact },
+];
 ---
 
 <header>
   <div class="wrap nav">
     <a class="brand" href={homeHref} aria-label="Valentino Merlino — home">VM<span>.</span></a>
-    <details class="menu" name="site-menu">
-      <summary aria-label={lang === "en" ? "Open navigation" : "Apri la navigazione"}>☰</summary>
-      <nav class="navlinks" aria-label={lang === "en" ? "Main navigation" : "Navigazione principale"}>
-        <a href="#research">{t.navResearch}</a>
-        <a href="#experience">{t.navExperience}</a>
-        {showCredentials && <a href="#credentials">{t.navCredentials}</a>}
-        <a href="#about">{t.navAbout}</a>
-        <a href="#contact">{t.navContact}</a>
+    <nav class="navlinks navlinks-desktop" aria-label={lang === "en" ? "Main navigation" : "Navigazione principale"}>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <details class="menu">
+      <summary><span class="sr-only">Menu</span><span aria-hidden="true">☰</span></summary>
+      <nav class="navlinks navlinks-mobile" aria-label={lang === "en" ? "Main navigation" : "Navigazione principale"}>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
     </details>
     <div class="navright">

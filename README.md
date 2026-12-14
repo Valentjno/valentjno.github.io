@@ -45,13 +45,18 @@ public/
   the sync workflow that proposes updates as review PRs is a later phase.
 - No unverified titles, dates, degrees, certifications or metrics. Empty
   sections (e.g. credentials) are not rendered.
-- No LinkedIn scraping; the LinkedIn presence is a custom link panel.
-- CV download CTA appears only when real PDFs exist under `public/cv/`.
+- No LinkedIn scraping; LinkedIn/Scholar/GitHub/Researchr are plain
+  outbound links (footer + JSON-LD `sameAs`).
+- No CV download CTA in the v1 homepage: it is added only together with
+  real, public-safe PDFs under `public/cv/` (owner-supplied).
 
 ## Deployment
 
 Not deployed from this branch yet. Production deploy (GitHub Actions →
 GitHub Pages from `main`) happens only after owner review and approval.
+**Do not merge this branch to `main` before the deploy workflow lands**:
+the live site is served from the `main` branch root, which this branch
+intentionally empties — merging first would take the site offline.
 Legacy URLs `/about.html`, `/work.html`, `/contact.html` redirect to the
 matching homepage sections.
 

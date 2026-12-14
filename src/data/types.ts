@@ -1,11 +1,14 @@
 export interface Publication {
   title: string;
   authors: string[];
-  year: number;
+  /** Absent for under-review manuscripts (no publication year yet). */
+  year?: number;
   venue: string;
   volume?: string;
-  doi: string;
-  url: string;
+  status: "published" | "under-review";
+  /** DOI + resolver URL: required iff status is 'published'. */
+  doi?: string;
+  url?: string;
   tags: string[];
 }
 
@@ -35,4 +38,5 @@ export interface Profile {
   linkedin: string;
   github: string;
   researchr: string;
+  scholar: string;
 }

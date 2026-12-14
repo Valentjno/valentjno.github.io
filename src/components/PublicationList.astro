@@ -24,13 +24,15 @@ const doiLabel = lang === "en" ? "View DOI for" : "Vedi DOI per";
       {
         publications.map((pub) => (
           <article class="paper">
-            <div class="paper-year">{pub.year}</div>
+            <div class="paper-year">{pub.year ?? "—"}</div>
             <div>
               <h3>{pub.title}</h3>
               <p>{pub.authors.join(", ")}.</p>
               <div class="paper-meta">
                 {pub.venue}
-                {pub.volume ? ` · Volume ${pub.volume}` : ""} · {pub.year}
+                {pub.volume ? ` · Volume ${pub.volume}` : ""}
+                {pub.year ? ` · ${pub.year}` : ""}
+                {pub.status === "under-review" ? ` · ${t.pubUnderReview}` : ""}
               </div>
               <div class="tags">
                 {pub.tags.map((tag) => (
@@ -38,15 +40,19 @@ const doiLabel = lang === "en" ? "View DOI for" : "Vedi DOI per";
                 ))}
               </div>
             </div>
-            <a
-              class="paper-link"
-              href={pub.url}
-              target="_blank"
-              rel="noopener"
-              aria-label={`${doiLabel} ${pub.title}`}
-            >
-              DOI ↗
-            </a>
+            {pub.status === "published" && pub.url ? (
+              <a
+                class="paper-link"
+                href={pub.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${doiLabel} ${pub.title}`}
+              >
+                DOI ↗
+              </a>
+            ) : (
+              <span class="paper-link paper-status">{t.pubUnderReview}</span>
+            )}
           </article>
         ))
       }

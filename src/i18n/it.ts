@@ -19,6 +19,7 @@ export const it: typeof en = {
   researchTitle: "Ricerca e pubblicazioni",
   researchIntro:
     "Una selezione di contributi di ricerca sulla sicurezza dei sistemi intelligenti e connessi.",
+  pubUnderReview: "In revisione",
   expEyebrow: "02 / Percorso professionale",
   expTitle: "Esperienza",
   expIntro:
@@ -32,7 +33,21 @@ export const it: typeof en = {
   credEyebrow: "03 / Formazione e credenziali",
   credTitle: "Credenziali",
   credIntro:
-    "Titoli accademici e certificazioni professionali, con ente emittente, data e collegamento di verifica.",
+    "Titoli accademici, certificazione professionale e attività di standardizzazione, con ente emittente e date.",
+  credPhdTitle: "Dottorato in Informatica — dottorando",
+  credPhdDetail:
+    "Università di Catania · 2022 – Presente. Ricerca sul rilevamento di malware in dispositivi IoT e sulla sicurezza del machine learning.",
+  credMscTitle: "Laurea Magistrale in Informatica — con lode",
+  credMscDetail:
+    "Università di Catania · 2019 – 2021. Tesi presso l'University of Plymouth (Erasmus+) sul rilevamento di attacchi tramite analisi dei consumi energetici.",
+  credCertTitle: "AI Red Teaming Professional (AIRTP+)",
+  credCertDetail: "Certificazione professionale Learn Prompting.",
+  credOwaspTitle: "Autore — Cybersecurity Requirements for the AI Act",
+  credOwaspDetail: "OWASP AI Exchange · Gen 2024 – Presente",
+  credIsoTitle: "Autore — WG5, approcci computazionali ai sistemi AI",
+  credIsoDetail: "ISO/IEC JTC 1/SC 42 · Gen 2024 – Presente",
+  credCenTitle: "Autore — WG5, cybersecurity per i sistemi AI",
+  credCenDetail: "CEN-CENELEC JTC 21 · Gen 2024 – Presente",
   aboutEyebrow: "04 / Profilo",
   aboutTitle: "Ricerca. Sicurezza. Responsabilità.",
   quote:
@@ -40,7 +55,7 @@ export const it: typeof en = {
   aboutP1:
     "Il mio lavoro collega l'ingegneria della sicurezza applicata alla ricerca sui sistemi intelligenti e connessi. Mi interessa come le tecnologie basate su AI si comportano in condizioni avversarie, come valutarne i rischi e come rendere concrete le misure di protezione.",
   aboutP2:
-    "Questo profilo raccoglie pubblicazioni selezionate, esperienza professionale e attività di ricerca su AI safety, sicurezza IoT e IoMT e AI affidabile.",
+    "Questo profilo raccoglie pubblicazioni selezionate, esperienza professionale e attività di ricerca su AI safety, sicurezza IoT e IoMT, AI affidabile per sistemi cyber-fisici e RAN intelligence.",
   focusTags: [
     "AI safety",
     "AI security",
