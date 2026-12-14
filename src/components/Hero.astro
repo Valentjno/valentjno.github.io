@@ -1,0 +1,35 @@
+---
+import { ui, type Lang } from "../i18n/index";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="hero" style="padding:0">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">{t.heroEyebrow}</div>
+      <h1>Valentino<br /><em>Merlino.</em></h1>
+      <p class="hero-copy">{t.heroCopy}</p>
+      <div class="hero-meta">
+        <span>{t.heroMetaOne}</span>
+        <span>{t.heroMetaTwo}</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#research">{t.ctaResearch} ↗</a>
+      </div>
+    </div>
+    <div class="portrait-card" aria-hidden="true">
+      <div class="portrait-frame">
+        <div class="portrait-inner"><div class="monogram">VM</div></div>
+      </div>
+      <div class="portrait-note">
+        {t.portraitLabel}<b>AI Safety · Security</b>
+      </div>
+    </div>
+  </div>
+</section>

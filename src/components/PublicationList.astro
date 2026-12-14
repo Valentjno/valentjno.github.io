@@ -1,0 +1,55 @@
+---
+import { ui, type Lang } from "../i18n/index";
+import { publications } from "../data/publications";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const doiLabel = lang === "en" ? "View DOI for" : "Vedi DOI per";
+---
+
+<section class="research" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{t.researchEyebrow}</div>
+        <h2 class="section-title">{t.researchTitle}</h2>
+      </div>
+      <p class="section-intro">{t.researchIntro}</p>
+    </div>
+    <div class="paper-list">
+      {
+        publications.map((pub) => (
+          <article class="paper">
+            <div class="paper-year">{pub.year}</div>
+            <div>
+              <h3>{pub.title}</h3>
+              <p>{pub.authors.join(", ")}.</p>
+              <div class="paper-meta">
+                {pub.venue}
+                {pub.volume ? ` · Volume ${pub.volume}` : ""} · {pub.year}
+              </div>
+              <div class="tags">
+                {pub.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+            <a
+              class="paper-link"
+              href={pub.url}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${doiLabel} ${pub.title}`}
+            >
+              DOI ↗
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

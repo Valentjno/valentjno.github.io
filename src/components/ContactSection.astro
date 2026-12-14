@@ -1,0 +1,30 @@
+---
+import { ui, type Lang } from "../i18n/index";
+import { profile } from "../data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const titleLines = t.contactTitle.split("\n");
+---
+
+<section class="contact" id="contact">
+  <div class="wrap contact-inner">
+    <div>
+      <div class="eyebrow">{t.contactEyebrow}</div>
+      <h2>
+        {titleLines.map((line, i) => (
+          <>
+            {line}
+            {i < titleLines.length - 1 && <br />}
+          </>
+        ))}
+      </h2>
+      <p>{t.contactText}</p>
+    </div>
+    <a class="btn btn-gold" href={`mailto:${profile.email}`}>{t.contactCta} ↗</a>
+  </div>
+</section>

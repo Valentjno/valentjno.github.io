@@ -1,0 +1,20 @@
+---
+import type { Lang } from "../i18n/index";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const other: Lang = lang === "en" ? "it" : "en";
+const label = other === "it" ? "Italiano" : "English";
+---
+
+<a
+  class="lang"
+  href={other === "it" ? "/it/" : "/en/"}
+  hreflang={other}
+  aria-label={`Switch language to ${label}`}
+>
+  {other.toUpperCase()}
+</a>

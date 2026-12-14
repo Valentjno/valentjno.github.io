@@ -1,0 +1,37 @@
+---
+import { ui, type Lang } from "../i18n/index";
+import { experience } from "../data/experience";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const summary = (key: string) =>
+  (t as unknown as Record<string, string>)[key] ?? "";
+---
+
+<section class="experience" id="experience">
+  <div class="wrap exp-grid">
+    <div class="exp-aside">
+      <div class="eyebrow">{t.expEyebrow}</div>
+      <h2 class="section-title">{t.expTitle}</h2>
+      <p>{t.expIntro}</p>
+    </div>
+    <div class="timeline">
+      {
+        experience.map((role) => (
+          <article class="role">
+            <div class="date">{role.period}</div>
+            <h3>{role.title}</h3>
+            <div class="org">
+              {role.org} · {role.location}
+            </div>
+            <p>{summary(role.summaryKey)}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
