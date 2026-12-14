@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { publications } from "../src/data/publications.ts";
 import { experience } from "../src/data/experience.ts";
 import { credentials } from "../src/data/credentials.ts";
+import { ui } from "../src/i18n/index.ts";
 
 const errors: string[] = [];
 const fail = (msg: string) => errors.push(msg);
@@ -41,6 +42,17 @@ for (const dir of scanDirs) {
     const match = text.match(PLACEHOLDER_RE);
     if (match) fail(`${dir}/${file}: placeholder token "${match[0]}" found`);
   }
+}
+
+// EN/IT key parity: every editorial key must exist in both languages.
+const enKeys = Object.keys(ui.en).sort();
+const itKeys = Object.keys(ui.it).sort();
+if (enKeys.join("|") !== itKeys.join("|")) {
+  fail(`i18n key mismatch. EN-only: [${enKeys.filter((k) => !itKeys.includes(k))}] IT-only: [${itKeys.filter((k) => !enKeys.includes(k))}]`);
+}
+for (const role of experience) {
+  if (!(role.summaryKey in ui.en)) fail(`role "${role.title}": summaryKey "${role.summaryKey}" missing in en`);
+  if (!(role.summaryKey in ui.it)) fail(`role "${role.title}": summaryKey "${role.summaryKey}" missing in it`);
 }
 
 if (errors.length > 0) {
