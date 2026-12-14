@@ -43,3 +43,6 @@ build/
 *.jpg
 *.jpeg
 *.gif
+
+# Astro
+.astro/

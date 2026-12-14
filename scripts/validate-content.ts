@@ -1,0 +1,52 @@
+import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { publications } from "../src/data/publications.ts";
+import { experience } from "../src/data/experience.ts";
+import { credentials } from "../src/data/credentials.ts";
+
+const errors: string[] = [];
+const fail = (msg: string) => errors.push(msg);
+
+const DOI_RE = /^10\.\d{4,9}\//;
+for (const pub of publications) {
+  if (!DOI_RE.test(pub.doi)) fail(`publication "${pub.title}": bad DOI "${pub.doi}"`);
+  if (pub.url !== `https://doi.org/${pub.doi}`)
+    fail(`publication "${pub.title}": url must be https://doi.org/<doi>, got "${pub.url}"`);
+  if (pub.authors.length === 0) fail(`publication "${pub.title}": no authors`);
+  if (pub.year < 2020 || pub.year > 2030) fail(`publication "${pub.title}": year ${pub.year} out of range`);
+  if (!pub.title.trim() || !pub.venue.trim()) fail(`publication "${pub.title}": empty title/venue`);
+}
+
+for (const role of experience) {
+  if (!/\d{4}/.test(role.period)) fail(`role "${role.title}": period "${role.period}" has no year`);
+  if (!role.title.trim() || !role.org.trim()) fail(`role "${role.title}": empty title/org`);
+}
+
+for (const cred of credentials) {
+  if (!cred.issuer.trim() || !cred.titleKey.trim()) fail(`credential "${cred.titleKey}": empty issuer/titleKey`);
+  if (cred.url && !/^https:\/\//.test(cred.url)) fail(`credential "${cred.titleKey}": url must be https`);
+}
+
+// Placeholder scan over content sources (data + i18n when present).
+const PLACEHOLDER_RE = /VERIFY|to verify|Prototype content|lorem|placeholder/i;
+const scanDirs = ["src/data", "src/i18n"];
+for (const dir of scanDirs) {
+  if (!existsSync(dir)) continue;
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith(".ts")) continue;
+    const text = readFileSync(join(dir, file), "utf8");
+    // Strip the validator's own regex/comment mentions is unnecessary:
+    // content files must simply never contain these tokens in copy/data.
+    // A hit inside a comment is still a failure to fix by rewording.
+    const match = text.match(PLACEHOLDER_RE);
+    if (match) fail(`${dir}/${file}: placeholder token "${match[0]}" found`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error(`validate-content: ${errors.length} error(s)`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+
+console.log(`OK: ${publications.length} publications, ${experience.length} roles, ${credentials.length} credentials`);
