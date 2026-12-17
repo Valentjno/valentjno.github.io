@@ -23,6 +23,8 @@ for (const pub of publications) {
   } else if (pub.doi || pub.url) {
     fail(`publication "${pub.title}": under-review record must not carry DOI/url (unverified metadata)`);
   }
+  if (pub.site && !/^https:\/\//.test(pub.site))
+    fail(`publication "${pub.title}": site url must be https`);
 }
 
 for (const role of experience) {

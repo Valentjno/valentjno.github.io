@@ -9,6 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const doiLabel = lang === "en" ? "View DOI for" : "Vedi DOI per";
+const siteLabel = lang === "en" ? "Visit project site for" : "Visita il sito del progetto per";
 ---
 
 <section class="research" id="research">
@@ -40,19 +41,33 @@ const doiLabel = lang === "en" ? "View DOI for" : "Vedi DOI per";
                 ))}
               </div>
             </div>
-            {pub.status === "published" && pub.url ? (
-              <a
-                class="paper-link"
-                href={pub.url}
-                target="_blank"
-                rel="noopener"
-                aria-label={`${doiLabel} ${pub.title}`}
-              >
-                DOI ↗
-              </a>
-            ) : (
-              <span class="paper-link paper-status">{t.pubUnderReview}</span>
-            )}
+            <div class="paper-links">
+              {pub.status === "under-review" && (
+                <span class="paper-link paper-status">{t.pubUnderReview}</span>
+              )}
+              {pub.status === "published" && pub.url && (
+                <a
+                  class="paper-link"
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${doiLabel} ${pub.title}`}
+                >
+                  DOI ↗
+                </a>
+              )}
+              {pub.site && (
+                <a
+                  class="paper-link"
+                  href={pub.site}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${siteLabel} ${pub.title}`}
+                >
+                  SITE ↗
+                </a>
+              )}
+            </div>
           </article>
         ))
       }

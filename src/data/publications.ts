@@ -61,6 +61,7 @@ export const publications: Publication[] = [
     authors: ["Valentino Merlino", "Dario Allegra"],
     venue: "Internet of Things",
     status: "under-review",
+    site: "https://beyond-accuracy.valentinomerlino.workers.dev/",
     tags: ["Energy-based detection", "Deployment-aware evaluation"],
   },
   {

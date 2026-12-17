@@ -9,6 +9,8 @@ export interface Publication {
   /** DOI + resolver URL: required iff status is 'published'. */
   doi?: string;
   url?: string;
+  /** Optional external project site (not a DOI resolver URL). */
+  site?: string;
   tags: string[];
 }
 
