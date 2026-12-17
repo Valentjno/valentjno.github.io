@@ -56,7 +56,7 @@ header { position: sticky; top: 0; z-index: 20; background: rgba(244, 241, 233, 
 .hero h1 em { font-weight: 400; color: #c7b38f; }
 .hero-copy { font-size: 17px; line-height: 1.7; color: #c5ced5; max-width: 590px; margin: 0; }
 .hero-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; color: #aab7c2; font: 10px var(--mono); letter-spacing: 0.09em; text-transform: uppercase; }
-.hero-actions { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+.hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 36px; }
 .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; font-weight: 600; transition: 0.2s; border: 1px solid transparent; cursor: pointer; }
 .btn-gold { background: var(--gold); color: var(--navy); }
 .btn-gold:hover { background: #c5ad82; transform: translateY(-2px); }
