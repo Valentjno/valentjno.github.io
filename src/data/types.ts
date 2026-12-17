@@ -39,6 +39,5 @@ export interface Profile {
   email: string;
   linkedin: string;
   github: string;
-  researchr: string;
   scholar: string;
 }

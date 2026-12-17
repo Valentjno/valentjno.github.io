@@ -9,6 +9,5 @@ export const profile: Profile = {
   email: "valentinomerlino@protonmail.com",
   linkedin: "https://www.linkedin.com/in/valentinomerlino",
   github: "https://github.com/Valentjno",
-  researchr: "https://researchr.org/alias/valentino-merlino",
   scholar: "https://scholar.google.com/citations?user=lKC5HDsAAAAJ&hl=en",
 };
