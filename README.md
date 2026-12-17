@@ -1,140 +1,63 @@
-# valentinomerlino.com
+# Valentino Merlino — portfolio
 
-Personal website for Valentino Merlino — AI security researcher focused on IoT security, energy-based attack detection, and adversarial testing.
+Personal portfolio of **Valentino Merlino, AI Safety Engineer & Researcher**.
+Astro + TypeScript, bilingual (`/en/`, `/it/`), static output for GitHub Pages.
 
-**Live:** https://valentjno.github.io
+Design system: *Institutional Research × Security Intelligence* — midnight
+navy `#101D2C`, warm ivory `#F4F1E9`, slate `#64758A`, muted gold `#B49A6C`;
+Playfair Display (display), DM Sans (UI/body), DM Mono (metadata).
+Authoritative refs: `docs/superpowers/specs/2026-12-14-portfolio-astro-rebuild-design.md`
+and `docs/superpowers/plans/2026-12-14-portfolio-astro-rebuild.md`.
 
-## Overview
+## Develop
 
-A minimal, fast-loading static website built with semantic HTML, embedded CSS, and vanilla JavaScript. No build step, no dependencies, GitHub Pages compatible.
-
-## Project Structure
-
-```
-.
-├── index.html           Landing page (hero, intro, navigation)
-├── about.html           Background, approach, and experience
-├── work.html            Research, publications, projects, community
-├── contact.html         Contact form and contact options
-├── CLAUDE.md            Development guidelines
-└── README.md            This file
-```
-
-## Local Development
-
-### View locally
 ```bash
-# Python 3.x
-python -m http.server 8000
-
-# Or with a simple HTTP server of your choice
-# Then visit http://localhost:8000
+npm install
+npm run dev        # http://localhost:4321/en/
+npm run check      # astro check (types)
+npm run validate   # content validation (DOIs, placeholder scan, EN/IT parity)
+npm run build      # static output in dist/
+npm run preview    # preview dist/ at http://localhost:4321
 ```
 
-### Edit
-- Edit `.html` files directly — all CSS and JS are embedded
-- No build step required
-- Test in browser locally before deploying
+## Structure
+
+```
+src/
+  components/   SiteHeader, Hero, PublicationList, ExperienceTimeline,
+                CredentialsGrid, ProfileSection, ContactSection,
+                SiteFooter, LanguageSwitch, HomePage
+  data/         profile.ts, publications.ts, experience.ts, credentials.ts,
+                types.ts — facts only, typed, no presentation
+  i18n/         en.ts, it.ts — editorial copy per language (parity-checked)
+  layouts/      BaseLayout.astro — head, SEO, hreflang, JSON-LD Person
+  pages/        index.astro (→ /en/), en/index.astro, it/index.astro
+  styles/       tokens.css, global.css
+scripts/
+  validate-content.ts
+public/
+  about.html, work.html, contact.html — legacy URL redirects
+```
+
+## Content rules
+
+- Publications publish only with DOI-verified metadata (Crossref/OpenAlex);
+  the sync workflow that proposes updates as review PRs is a later phase.
+- No unverified titles, dates, degrees, certifications or metrics. Empty
+  sections (e.g. credentials) are not rendered.
+- No LinkedIn scraping; LinkedIn/Scholar/GitHub/Researchr are plain
+  outbound links (footer + JSON-LD `sameAs`).
+- No CV download CTA in the v1 homepage: it is added only together with
+  real, public-safe PDFs under `public/cv/` (owner-supplied).
 
 ## Deployment
 
-This site is deployed to GitHub Pages from the `main` branch.
+Not deployed from this branch yet. Production deploy (GitHub Actions →
+GitHub Pages from `main`) happens only after owner review and approval.
+**Do not merge this branch to `main` before the deploy workflow lands**:
+the live site is served from the `main` branch root, which this branch
+intentionally empties — merging first would take the site offline.
+Legacy URLs `/about.html`, `/work.html`, `/contact.html` redirect to the
+matching homepage sections.
 
-```bash
-# Make changes, then:
-git add -A
-git commit -m "describe: your changes"
-git push origin main
-
-# Site updates automatically within 1-2 minutes
-# https://valentjno.github.io
-```
-
-## Tech Stack
-
-- **HTML:** Semantic markup, no frameworks
-- **CSS:** Embedded in `<style>` tags, organized by component
-- **JavaScript:** Vanilla JS for animations and scroll effects
-- **Fonts:** Playfair Display (headings) and Crimson Text (body) via Google Fonts CDN
-- **Hosting:** GitHub Pages (static, no build step)
-
-## Design System
-
-### Colors
-```css
---color-black: #000000
---color-white: #ffffff
---color-pale-pink: #f78da7        /* accent */
---color-accent-teal: #0d9488      /* secondary */
---color-accent-deep-blue: #1e40af /* tertiary */
---bg-light: #F2F2F2               /* background */
---bg-dark: #1a1a2e                /* footer gradient */
-```
-
-### Typography
-- **Headings (h1–h3):** Playfair Display (serif, 700 weight) — editorial, refined aesthetic
-- **Body:** Crimson Text (serif, 400–700 weight) — readable, professional
-- **Line height:** 1.8 for refined readability
-- **Aesthetic:** Editorial/scholarly serif system, distinctive and memorable
-
-### Spacing
-- Desktop: 40px padding/margin
-- Tablet (768px): 24px padding/margin
-- Mobile (480px): 16px padding/margin
-
-## Contact Form
-
-The contact form is powered by **Formspree**:
-- Form ID: `mwvwwagq`
-- Action: `https://formspree.io/f/mwvwwagq`
-- Emails sent to: `valentinomerlino@protonmail.com`
-
-**To change:** Create a new Formspree form and update the `action` attribute in `contact.html`.
-
-## Responsiveness
-
-Mobile-first approach with breakpoints:
-- **480px:** Mobile devices
-- **768px:** Tablets
-- **1200px+:** Desktop
-
-All pages tested on mobile and desktop. Navigation adjusts for smaller screens.
-
-## Performance
-
-- **Single-file HTML:** No HTTP requests for JS/CSS bundles
-- **Lightweight:** ~150KB total (uncompressed)
-- **Fast loading:** Optimized for Core Web Vitals
-- **No external dependencies:** Only Google Fonts CDN
-
-## Accessibility
-
-- Semantic HTML (`header`, `nav`, `main`, `footer`, `section`)
-- Keyboard-accessible navigation
-- Color contrast meets WCAG AA standards
-- Readable font sizes and line heights
-- Meaningful alt text for images
-
-## Content Guidelines
-
-See [CLAUDE.md](./CLAUDE.md) for detailed content and design rules.
-
-### Key principles
-- **Concise:** Short sentences, bullet points, no filler
-- **Professional:** Precise, credible, technical but accessible
-- **Specific:** Real credentials, real work (no placeholder copy)
-- **Action-oriented:** Show what you do, not abstract philosophy
-
-## License
-
-This website is personal and not open-source. © 2025 Valentino Merlino.
-
-## Contact
-
-- **Email:** valentinomerlino@protonmail.com
-- **LinkedIn:** https://www.linkedin.com/in/valentinomerlino
-- **GitHub:** https://github.com/valentjno
-
----
-
-Built with care. No frameworks, no build step, just clean HTML.
+© Valentino Merlino. Live site: https://valentjno.github.io

@@ -1,0 +1,22 @@
+:root {
+  --navy: #101d2c;
+  --navy2: #192b3d;
+  --ivory: #f4f1e9;
+  --paper: #fbfaf7;
+  /* Text slate/muted darkened from the prototype values (#64758A/#697786)
+     so small text reaches WCAG AA (>=4.5:1) on the darkest light
+     background (#EAE7DF). Gold stays decorative / on-navy only. */
+  --slate: #51637a;
+  --gold: #b49a6c;
+  --gold-light: #c6b18c;
+  --gold-on-dark: #d8c49d;
+  --ink: #17283b;
+  --muted: #556576;
+  --line: #d9d7d0;
+  --white: #fff;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+  --max: 1160px;
+  --shadow: 0 22px 60px rgba(16, 29, 44, 0.12);
+}

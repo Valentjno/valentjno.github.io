@@ -1,0 +1,33 @@
+---
+import { ui, type Lang } from "../i18n/index";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">{t.aboutEyebrow}</div>
+        <h2 class="section-title">{t.aboutTitle}</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <blockquote class="about-quote">{t.quote}</blockquote>
+      <div class="about-body">
+        <p>{t.aboutP1}</p>
+        <p>{t.aboutP2}</p>
+        <div class="focus-list">
+          {t.focusTags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

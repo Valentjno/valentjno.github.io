@@ -1,0 +1,39 @@
+---
+import { ui, type Lang } from "../i18n/index";
+import { profile } from "../data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© {year} {t.footerRights}</span>
+    <div class="footer-links">
+      <a
+        href={profile.linkedin}
+        target="_blank"
+        rel="noopener"
+        aria-label="LinkedIn — Valentino Merlino"
+      >
+        LINKEDIN ↗
+      </a>
+      <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub — Valentjno">
+        GITHUB ↗
+      </a>
+      <a
+        href={profile.scholar}
+        target="_blank"
+        rel="noopener"
+        aria-label="Google Scholar profile — Valentino Merlino"
+      >
+        SCHOLAR ↗
+      </a>
+    </div>
+  </div>
+</footer>

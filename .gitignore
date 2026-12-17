@@ -44,5 +44,8 @@ build/
 *.jpeg
 *.gif
 
+# Astro
+.astro/
+
 # Local LLM router config (contains credentials, never commit)
 config.yaml
