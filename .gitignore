@@ -43,3 +43,6 @@ build/
 *.jpg
 *.jpeg
 *.gif
+
+# Local LLM router config (contains credentials, never commit)
+config.yaml
